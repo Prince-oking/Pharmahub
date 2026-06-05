@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pharmacare Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+          <img src="images/logo.png" alt="Moving Medicine Logo" class="navbar-logo me-2">
+          Pharmacare Hub
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact_us.html">Contact Us</a></li>
+
+            <li class="nav-item ms-3">
+              <a class="btn btn-main" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item ms-3">
+              <button class="btn btn-cart position-relative" id="cartBtn">
+                <i class="bi bi-cart3"></i>
+                <span
+                  class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                  id="cartCount"
+                  >0</span
+                >
+              </button>
+            </li>
+            <li class="nav-item ms-3" id="loginBtnContainer">
+              <button class="btn btn-outline-light" id="loginBtn">Login</button>
+            </li>
+            <li class="nav-item ms-3 d-none" id="profileDropdownContainer">
+              <div class="dropdown">
+                <button class="btn btn-outline-light dropdown-toggle" type="button" id="profileDropdown" data-bs-toggle="dropdown">
+                  <i class="bi bi-person-circle me-1"></i>
+                  <span id="profileUserName">User</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="my_account.html"><i class="bi bi-person me-2"></i>My Account</a></li>
+                  <li><a class="dropdown-item" href="my_orders.html"><i class="bi bi-bag-check me-2"></i>My Orders</a></li>
+                  <li id="dashboardLinkItem" class="d-none"><a class="dropdown-item" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+      </div>
+
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="hero hero-slide">
+            <div class="container">
+              <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                  <h1 class="mb-4">Healthy Tablets and Medicine</h1>
+                  <p class="lead mb-4 text-muted">Find the best medicines and healthcare products near you</p>
+                  <div class="hero-actions">
+                    <a href="shop.html" class="btn btn-main btn-lg me-3">
+                      <i class="bi bi-shop me-2"></i>Browse Products
+                    </a>
+                    <a href="#services" class="btn btn-outline-primary btn-lg">
+                      <i class="bi bi-info-circle me-2"></i>Our Services
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="hero hero-slide" style="background-image: linear-gradient(135deg, rgba(233, 246, 252, 0.75) 0%, rgba(249, 252, 255, 0.85) 100%), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1920&q=80');">
+            <div class="container">
+              <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                  <h1 class="mb-4">Your Health, Our Priority</h1>
+                  <p class="lead mb-4 text-muted">Expert healthcare services and prescription management</p>
+                  <div class="hero-actions">
+                    <a href="log_prescription.php" class="btn btn-main btn-lg me-3">
+                      <i class="bi bi-journal-medical me-2"></i>Log Prescription
+                    </a>
+                    <a href="search_results.php" class="btn btn-outline-primary btn-lg">
+                      <i class="bi bi-geo-alt me-2"></i>Find Pharmacy
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="hero hero-slide" style="background-image: linear-gradient(135deg, rgba(233, 246, 252, 0.75) 0%, rgba(249, 252, 255, 0.85) 100%), url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1920&q=80');">
+            <div class="container">
+              <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                  <h1 class="mb-4">Fast & Reliable Delivery</h1>
+                  <p class="lead mb-4 text-muted">Get your medicines delivered safely to your doorstep</p>
+                  <div class="hero-actions">
+                    <a href="shop.html" class="btn btn-main btn-lg me-3">
+                      <i class="bi bi-cart3 me-2"></i>Order Now
+                    </a>
+                    <a href="#contact" class="btn btn-outline-primary btn-lg">
+                      <i class="bi bi-telephone me-2"></i>Contact Support
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-icon">
+          <i class="bi bi-chevron-left"></i>
+        </span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-icon">
+          <i class="bi bi-chevron-right"></i>
+        </span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+<section class="search-section-home py-4 bg-white">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <form action="search_results.php" method="GET" class="input-group search-bar">
+          <select class="form-select search-select" id="categorySelect" name="category">
+            <option value="All Category" selected>All Category</option>
+            <option value="Medicine">Medicine</option>
+            <option value="Wellness">Wellness</option>
+            <option value="Diagnostics">Diagnostics</option>
+            <option value="Supplements">Supplements</option>
+          </select>
+
+          <input 
+            type="text" 
+            class="form-control search-input-home" 
+            id="searchInput" 
+            name="query" 
+            placeholder="Search for medicine, device, or supplement..."
+          />
+
+          <button type="submit" class="btn btn-main search-btn" id="searchBtn">
+            <i class="bi bi-search me-2"></i>Find Medicine
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h4 class="mb-4 fw-bold">Prescription Dashboard</h4>
+    <div class="row g-4 justify-content-center">
+      
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="category-icon shadow-sm p-4 rounded-4 bg-white h-100 hover-card">
+          <i class="bi bi-pencil-square text-success display-5"></i>
+          <h5 class="mt-3 fw-semibold">Log Prescription</h5>
+          <p class="text-muted small">Enter your prescribed medicines with dosage and schedule.</p>
+          <a href="log_prescription.php" class="btn btn-success rounded-pill px-4 py-1">Log Now</a>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="category-icon shadow-sm p-4 rounded-4 bg-white h-100 hover-card">
+          <i class="bi bi-folder2-open text-info display-5"></i>
+          <h5 class="mt-3 fw-semibold">View Prescriptions</h5>
+          <p class="text-muted small">Access and review your saved prescriptions anytime.</p>
+          <a href="view_prescription.php" class="btn btn-info text-white rounded-pill px-4 py-1">View</a>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="category-icon shadow-sm p-4 rounded-4 bg-white h-100 hover-card">
+          <i class="bi bi-alarm text-warning display-5"></i>
+          <h5 class="mt-3 fw-semibold">Reminders</h5>
+          <p class="text-muted small">Set notifications for your medicine intake and refills.</p>
+          <a href="reminders.php" class="btn btn-warning text-dark rounded-pill px-4 py-1">Set Reminder</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <section class="container">
+      <div class="row">
+        <div class="col-lg-8 mb-4 mb-lg-0">
+          <div
+            id="pharmacyMap"
+            style="
+              height: 400px;
+              border-radius: 15px;
+              box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
+            "
+          ></div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title mb-3">
+                Nearby Pharmacies with "Paracetamol"
+              </h5>
+              <ul class="list-group list-group-flush">
+                <li
+                  class="list-group-item d-flex justify-content-between align-items-center"
+                >
+                  <div>
+                    <strong>HealthFirst Pharmacy</strong><br />
+                    <small>123 Main St. (0.5 km)</small>
+                  </div>
+                  <span class="badge bg-success rounded-pill">12 in stock</span>
+                </li>
+                <li
+                  class="list-group-item d-flex justify-content-between align-items-center"
+                >
+                  <div>
+                    <strong>CityMed Drugstore</strong><br />
+                    <small>456 Oak Ave. (1.2 km)</small>
+                  </div>
+                  <span class="badge bg-warning rounded-pill">5 in stock</span>
+                </li>
+                <li
+                  class="list-group-item d-flex justify-content-between align-items-center"
+                >
+                  <div>
+                    <strong>WellCare Pharmacy</strong><br />
+                    <small>789 Pine Rd. (2.0 km)</small>
+                  </div>
+                  <span class="badge bg-danger rounded-pill">2 in stock</span>
+                </li>
+              </ul>
+              <div class="mt-3">
+                <small class="text-muted"
+                  >* Prioritized by distance and stock availability.</small
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const pharmacies = [
+    { name: "Mercury Drug (Panabo NHwy)", lat: 7.3100, lng: 125.6820, stock: 10 },
+    { name: "Cris Lou Pharmacy (Main)", lat: 7.3055, lng: 125.6855, stock: 3 },
+    { name: "DDN Panabo City 2 (Generika)", lat: 7.3070, lng: 125.6830, stock: 0 },
+    { name: "HB1 Pharmacy (Santo Niño)", lat: 7.3090, lng: 125.6860, stock: 6 },
+  ];
+
+  const fallbackLat = 7.30806, fallbackLng = 125.68417;
+
+  let map = L.map("pharmacyMap").setView([fallbackLat, fallbackLng], 14);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "© OpenStreetMap",
+  }).addTo(map);
+
+  function addUserMarker(lat, lng) {
+    L.marker([lat, lng], {
+      icon: L.icon({
+        iconUrl: "https://cdn-icons-png.flaticon.com/512/149/149060.png",
+        iconSize: [35, 35],
+        iconAnchor: [17, 34],
+      }),
+    })
+      .addTo(map)
+      .bindPopup("📍 You are here")
+      .openPopup();
+    map.setView([lat, lng], 14);
+  }
+
+  function showPharmacies(pharmacies) {
+    pharmacies.forEach((ph) => {
+      let color;
+      if (ph.stock > 7) color = "green";
+      else if (ph.stock > 0) color = "yellow";
+      else color = "red";
+
+      const circle = L.circleMarker([ph.lat, ph.lng], {
+        radius: 10,
+        fillColor: color,
+        color: "#333",
+        weight: 1,
+        opacity: 1,
+        fillOpacity: 0.9,
+      }).addTo(map);
+
+      circle.bindPopup(
+        `<b>${ph.name}</b><br>Stock: ${
+          ph.stock > 0 ? ph.stock + " available" : "Out of stock"
+        }`
+      );
+    });
+  }
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude,
+          lng = pos.coords.longitude;
+        addUserMarker(lat, lng);
+        showPharmacies(pharmacies);
+      },
+      () => {
+        addUserMarker(fallbackLat, fallbackLng);
+        showPharmacies(pharmacies);
+      }
+    );
+  } else {
+    addUserMarker(fallbackLat, fallbackLng);
+    showPharmacies(pharmacies);
+  }
+</script>
+
+    <section class="py-5 bg-white">
+      <div class="container text-center">
+        <h4 class="mb-4">Popular Categories</h4>
+        <div class="row justify-content-center g-4">
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img
+                src="images/ptp.jpg"
+                class="img-fluid mb-2"
+                alt="OTC Deals"
+              />
+              <h6>OTC Deals</h6>
+              <p class="text-muted small">Over-the-counter medicines</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img
+                src="images/medide.jpg"
+                class="img-fluid mb-2"
+                alt="Medical Devices"
+              />
+              <h6>Medical Devices</h6>
+              <p class="text-muted small">Health monitoring tools</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img
+                src="images/hans.jpg"
+                class="img-fluid mb-2"
+                alt="Diabetes Care"
+              />
+              <h6>Diabetes Care</h6>
+              <p class="text-muted small">Blood sugar management</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img
+                src="images/wows.jpg"
+                class="img-fluid mb-2"
+                alt="Fitness & Wellness"
+              />
+              <h6>Fitness & Wellness</h6>
+              <p class="text-muted small">Supplements & vitamins</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <h4 class="text-center mb-4">Featured Pharmacy Products</h4>
+        
+        <div id="productsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+          <div class="carousel-indicators" id="productsCarouselIndicators">
+          </div>
+
+          <div class="carousel-inner" id="productsCarouselInner"></div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#productsCarousel" data-bs-slide="prev">
+            <span class="products-carousel-control">
+              <i class="bi bi-chevron-left"></i>
+            </span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#productsCarousel" data-bs-slide="next">
+            <span class="products-carousel-control">
+              <i class="bi bi-chevron-right"></i>
+            </span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container text-center">
+        <h4 class="mb-4">Our Services</h4>
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="category-icon">
+              <i class="bi bi-capsule"></i>
+              <h5 class="mt-2">Medicine</h5>
+              <p>Browse and order trusted medicines for your needs.</p>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="category-icon">
+              <i class="bi bi-heart-pulse"></i>
+              <h5 class="mt-2">Wellness</h5>
+              <p>Discover wellness products for a healthier lifestyle.</p>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="category-icon">
+              <i class="bi bi-clipboard2-pulse"></i>
+              <h5 class="mt-2">Diagnostic</h5>
+              <p>Access diagnostic tools and health check services.</p>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="category-icon">
+              <i class="bi bi-journal-medical"></i>
+              <h5 class="mt-2">Health Corner</h5>
+              <p>Read tips and advice for your daily health journey.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <h5 class="footer-title">Pharmacare Hub</h5>
+            <p class="footer-text">
+              Your trusted partner for healthcare solutions. We provide quality
+              medicines, wellness products, and healthcare services to keep you
+              healthy.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+              <a href="#" class="social-icon"
+                ><i class="bi bi-instagram"></i
+              ></a>
+              <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <h5 class="footer-title">Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="#">Home</a></li>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Services</a></li>
+              <li><a href="#">Shop</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <h5 class="footer-title">Services</h5>
+            <ul class="footer-links">
+              <li><a href="#">Prescription</a></li>
+              <li><a href="#">Consultation</a></li>
+              <li><a href="#">Diagnostics</a></li>
+              <li><a href="#">Wellness</a></li>
+              <li><a href="#">Home Delivery</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <h5 class="footer-title">Contact Us</h5>
+            <ul class="footer-contact">
+              <li>
+                <i class="bi bi-geo-alt-fill"></i>
+                <span>123 Healthcare Street, Panabo City, Mindanao</span>
+              </li>
+              <li>
+                <i class="bi bi-telephone-fill"></i>
+                <span>+63 123 456 7890</span>
+              </li>
+              <li>
+                <i class="bi bi-envelope-fill"></i>
+                <span>info@pharmacarehub.com</span>
+              </li>
+              <li>
+                <i class="bi bi-clock-fill"></i>
+                <span>Mon - Sat: 8:00 AM - 8:00 PM</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+              <p class="mb-0">
+                &copy; 2025 Pharmacare Hub. All rights reserved.
+              </p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+              <a href="#" class="footer-bottom-link">Privacy Policy</a>
+              <span class="mx-2">|</span>
+              <a href="#" class="footer-bottom-link">Terms of Service</a>
+              <span class="mx-2">|</span>
+              <a href="#" class="footer-bottom-link">Cookie Policy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h5><i class="bi bi-cart3 me-2"></i>Shopping Cart</h5>
+        <button class="btn-close-cart" id="closeCart">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="cart-body" id="cartBody">
+        <div class="empty-cart text-center py-5">
+          <i class="bi bi-cart-x" style="font-size: 4rem; color: #ccc"></i>
+          <p class="mt-3 text-muted">Your cart is empty</p>
+        </div>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span class="total-amount" id="cartTotal">₱0.00</span>
+        </div>
+        <button class="btn btn-main w-100 mb-2" id="checkoutBtn">
+          <i class="bi bi-credit-card me-2"></i>Proceed to Checkout
+        </button>
+        <button class="btn btn-outline-secondary w-100" id="clearCartBtn">
+          <i class="bi bi-trash me-2"></i>Clear Cart
+        </button>
+      </div>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="bi bi-cart-check me-2"></i>Confirm Your Order</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="mb-3">Order Summary</h6>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="checkoutItemsList">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                        <h5>Total:</h5>
+                        <h4 class="text-primary" id="checkoutTotal">₱0.00</h4>
+                    </div>
+                    <hr>
+                    <h6 class="mb-3">Customer Information</h6>
+                    <form id="checkoutForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="customerName" required readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="customerEmail" required readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" id="customerPhone" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Payment Method *</label>
+                                <select class="form-select" id="paymentMethod" required>
+                                    <option value="">Select Payment Method</option>
+                                    <option value="Cash on Delivery">Cash on Delivery</option>
+                                    <option value="GCash">GCash</option>
+                                    <option value="Credit Card">Credit Card</option>
+                                </select>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label">Delivery Address *</label>
+                                <textarea class="form-control" id="deliveryAddress" rows="2" required></textarea>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label">Order Notes (Optional)</label>
+                                <textarea class="form-control" id="orderNotes" rows="2"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="confirmOrder()">
+                        <i class="bi bi-check-circle me-2"></i>Confirm Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-sidebar" id="loginSidebar">
+      <div class="login-header">
+        <h5><i class="bi bi-person-circle me-2"></i>Login to Your Account</h5>
+        <button class="btn-close-login" id="closeLogin">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="login-body">
+        <form id="loginForm">
+          <div class="mb-4">
+            <label for="loginEmail" class="form-label">Email Address</label>
+            <div class="input-group">
+              <span class="input-group-text"
+                ><i class="bi bi-envelope"></i
+              ></span>
+              <input
+                type="email"
+                class="form-control"
+                id="loginEmail"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+          </div>
+          <div class="mb-4">
+            <label for="loginPassword" class="form-label">Password</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input
+                type="password"
+                class="form-control"
+                id="loginPassword"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+          </div>
+          <div class="mb-4 form-check">
+            <input type="checkbox" class="form-check-input" id="rememberMe" />
+            <label class="form-check-label" for="rememberMe">Remember me</label>
+          </div>
+          <button type="submit" class="btn btn-main w-100 mb-3">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+          </button>
+          <div class="text-center mb-3">
+            <a href="#" class="text-decoration-none">Forgot Password?</a>
+          </div>
+          <hr />
+          <div class="text-center">
+            <p class="mb-2">Don't have an account?</p>
+            <button
+              type="button"
+              class="btn btn-outline-secondary w-100"
+              id="showSignupBtn"
+            >
+              <i class="bi bi-person-plus me-2"></i>Create Account
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="login-overlay" id="loginOverlay"></div>
+
+    <div class="signup-sidebar" id="signupSidebar">
+      <div class="signup-header">
+        <h5><i class="bi bi-person-plus-fill me-2"></i>Create New Account</h5>
+        <button class="btn-close-signup" id="closeSignup">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="signup-body">
+        <form id="signupForm">
+          <div class="mb-3">
+            <label for="signupName" class="form-label">Full Name</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <input
+                type="text"
+                class="form-control"
+                id="signupName"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="signupEmail" class="form-label">Email Address</label>
+            <div class="input-group">
+              <span class="input-group-text"
+                ><i class="bi bi-envelope"></i
+              ></span>
+              <input
+                type="email"
+                class="form-control"
+                id="signupEmail"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="signupPhone" class="form-label">Phone Number</label>
+            <div class="input-group">
+              <span class="input-group-text"
+                ><i class="bi bi-telephone"></i
+              ></span>
+              <input
+                type="tel"
+                class="form-control"
+                id="signupPhone"
+                placeholder="Enter your phone number"
+                required
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="signupPassword" class="form-label">Password</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input
+                type="password"
+                class="form-control"
+                id="signupPassword"
+                placeholder="Create a password"
+                required
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="signupConfirmPassword" class="form-label"
+              >Confirm Password</label
+            >
+            <div class="input-group">
+              <span class="input-group-text"
+                ><i class="bi bi-lock-fill"></i
+              ></span>
+              <input
+                type="password"
+                class="form-control"
+                id="signupConfirmPassword"
+                placeholder="Confirm your password"
+                required
+              />
+            </div>
+          </div>
+          <div class="mb-4 form-check">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              id="agreeTerms"
+              required
+            />
+            <label class="form-check-label" for="agreeTerms">
+              I agree to the <a href="#">Terms & Conditions</a> and
+              <a href="#">Privacy Policy</a>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-main w-100 mb-3">
+            <i class="bi bi-person-check me-2"></i>Create Account
+          </button>
+          <div class="text-center">
+            <p class="mb-0">
+              Already have an account?
+              <a href="#" id="backToLoginBtn">Login here</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="signup-overlay" id="signupOverlay"></div>
+
+    <div class="modal fade" id="productModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalProductName"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6">
+                <img id="modalProductImage" src="" alt="" class="img-fluid rounded">
+              </div>
+              <div class="col-md-6">
+                <p class="text-muted mb-2">
+                  <span class="badge bg-info" id="modalProductCategory"></span>
+                </p>
+                <h3 class="text-primary mb-3">₱<span id="modalProductPrice"></span></h3>
+                <p id="modalProductDescription"></p>
+                <div class="mt-4">
+                  <label class="form-label fw-bold">Quantity:</label>
+                  <div class="input-group mb-3" style="max-width: 150px;">
+                    <button class="btn btn-outline-secondary" type="button" onclick="decreaseModalQuantity()">-</button>
+                    <input type="number" class="form-control text-center" id="modalQuantity" value="1" min="1">
+                    <button class="btn btn-outline-secondary" type="button" onclick="increaseModalQuantity()">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-main" onclick="addToCartFromModal()">
+              <i class="bi bi-cart-plus me-2"></i>Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button id="backToTop" class="back-to-top" title="Back to top">
+      <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="storage-utils.js"></script>
+    <script src="products-data.js"></script>
+    <script>
+
+      function getProductsData() {
+        const storedProducts = localStorage.getItem('products');
+        if (storedProducts) {
+          const products = JSON.parse(storedProducts);
+          const hasOldUrls = products.some(p => p.image && p.image.includes('via.placeholder.com'));
+          if (hasOldUrls) {
+            localStorage.removeItem('products');
+          } else {
+            return products;
+          }
+        }
+        if (typeof productsData !== 'undefined') {
+          const productsWithStock = productsData.map(product => ({
+            ...product,
+            stock: product.stock || 100,
+            featured: product.featured || false
+          }));
+          localStorage.setItem('products', JSON.stringify(productsWithStock));
+          return productsWithStock;
+        }
+        return [];
+      }
+
+      function loadFeaturedProducts() {
+        const carouselInner = document.getElementById('productsCarouselInner');
+        const carouselIndicators = document.getElementById('productsCarouselIndicators');
+        
+        if (!carouselInner) return;
+
+        const allProducts = getProductsData();
+        const productsPerSlide = 4;
+        const totalSlides = Math.ceil(allProducts.length / productsPerSlide);
+
+        for (let i = 0; i < totalSlides; i++) {
+          const startIdx = i * productsPerSlide;
+          const slideProducts = allProducts.slice(startIdx, startIdx + productsPerSlide);
+          
+          const carouselItem = document.createElement('div');
+          carouselItem.className = i === 0 ? 'carousel-item active' : 'carousel-item';
+          
+          const row = document.createElement('div');
+          row.className = 'row g-4 justify-content-center';
+          
+          slideProducts.forEach(product => {
+            const col = document.createElement('div');
+            col.className = 'col-lg-3 col-md-6 col-sm-6';
+            
+            col.innerHTML = `
+              <div class="product-card">
+                <div class="product-image">
+                  <img src="${product.image}" alt="${product.name}">
+                  <span class="product-badge">${product.category}</span>
+                </div>
+                <div class="product-body">
+                  <h5 class="product-title">${product.name}</h5>
+                  <p class="product-description">${product.description}</p>
+                  <div class="product-footer">
+                    <div class="product-price">₱${product.price.toFixed(2)}</div>
+                    <div class="product-actions">
+                      <button class="btn-view-details" onclick="viewProductDetails(${product.id})" title="View Details">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                      <button class="btn-add-cart" onclick="addProductToCart(${product.id})" title="Add to Cart">
+                        <i class="bi bi-cart-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+            
+            row.appendChild(col);
+          });
+          
+          carouselItem.appendChild(row);
+          carouselInner.appendChild(carouselItem);
+
+          const indicator = document.createElement('button');
+          indicator.type = 'button';
+          indicator.setAttribute('data-bs-target', '#productsCarousel');
+          indicator.setAttribute('data-bs-slide-to', i);
+          if (i === 0) indicator.className = 'active';
+          carouselIndicators.appendChild(indicator);
+        }
+      }
+
+      function viewProductDetails(productId) {
+        const products = getProductsData();
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+
+        document.getElementById('modalProductName').textContent = product.name;
+        document.getElementById('modalProductImage').src = product.image;
+        document.getElementById('modalProductImage').alt = product.name;
+        document.getElementById('modalProductCategory').textContent = product.category;
+        document.getElementById('modalProductPrice').textContent = product.price.toFixed(2);
+        document.getElementById('modalProductDescription').textContent = product.description;
+        document.getElementById('modalQuantity').value = 1;
+        document.getElementById('modalQuantity').dataset.productId = productId;
+
+        const modal = new bootstrap.Modal(document.getElementById('productModal'));
+        modal.show();
+      }
+
+      function increaseModalQuantity() {
+        const input = document.getElementById('modalQuantity');
+        input.value = parseInt(input.value) + 1;
+      }
+
+      function decreaseModalQuantity() {
+        const input = document.getElementById('modalQuantity');
+        if (parseInt(input.value) > 1) {
+          input.value = parseInt(input.value) - 1;
+        }
+      }
+
+      function addToCartFromModal() {
+        const productId = parseInt(document.getElementById('modalQuantity').dataset.productId);
+        const quantity = parseInt(document.getElementById('modalQuantity').value);
+        const products = getProductsData();
+        const product = products.find(p => p.id === productId);
+        
+        if (!product) return;
+
+        let cart = CartUtils.getCart();
+        const existingItem = cart.find(item => item.id === productId);
+        
+        if (existingItem) {
+          existingItem.quantity = (existingItem.quantity || 1) + quantity;
+        } else {
+          cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            quantity: quantity
+          });
+        }
+        
+        CartUtils.saveCart(cart);
+        updateCart();
+        showNotification(`Added ${quantity} item(s) to cart!`);
+
+        const modal = bootstrap.Modal.getInstance(document.getElementById('productModal'));
+        modal.hide();
+      }
+
+      function addProductToCart(productId) {
+        const products = getProductsData();
+        const product = products.find(p => p.id === productId);
+        if (!product) {
+          console.error('Product not found:', productId);
+          return;
+        }
+        
+        let cart = CartUtils.getCart();
+        
+        const existingItem = cart.find(item => item.id === productId);
+        
+        if (existingItem) {
+          existingItem.quantity = (existingItem.quantity || 1) + 1;
+        } else {
+          cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            quantity: 1
+          });
+        }
+        
+        CartUtils.saveCart(cart);
+        updateCart();
+        showNotification("Item added to cart!");
+
+        const button = event.target.closest('button');
+        if (button) {
+          const originalContent = button.innerHTML;
+          button.innerHTML = '<i class="bi bi-check-circle"></i>';
+          button.classList.add("pulse-animation");
+          
+          setTimeout(() => {
+            button.innerHTML = originalContent;
+            button.classList.remove("pulse-animation");
+          }, 2000);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function() {
+        loadFeaturedProducts();
+      });
+
+      function checkLoginStatus() {
+        const isAdminLoggedIn = localStorage.getItem('isAdminLoggedIn');
+        const isUserLoggedIn = localStorage.getItem('isUserLoggedIn');
+        const adminEmail = localStorage.getItem('adminEmail');
+        const userEmail = localStorage.getItem('userEmail');
+        const userName = localStorage.getItem('userName');
+
+        const loginBtnContainer = document.getElementById('loginBtnContainer');
+        const profileDropdownContainer = document.getElementById('profileDropdownContainer');
+        const profileUserName = document.getElementById('profileUserName');
+        const dashboardLinkItem = document.getElementById('dashboardLinkItem');
+
+        if (isAdminLoggedIn) {
+          loginBtnContainer.classList.add('d-none');
+          profileDropdownContainer.classList.remove('d-none');
+          profileUserName.textContent = 'Admin';
+          dashboardLinkItem.classList.remove('d-none');
+        } else if (isUserLoggedIn) {
+          loginBtnContainer.classList.add('d-none');
+          profileDropdownContainer.classList.remove('d-none');
+          profileUserName.textContent = userName || userEmail.split('@')[0];
+          dashboardLinkItem.classList.add('d-none');
+        } else {
+          loginBtnContainer.classList.remove('d-none');
+          profileDropdownContainer.classList.add('d-none');
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', checkLoginStatus);
+
+      const logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          if (confirm('Are you sure you want to logout?')) {
+            localStorage.removeItem('isAdminLoggedIn');
+            localStorage.removeItem('isUserLoggedIn');
+            localStorage.removeItem('adminEmail');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userName');
+
+            window.location.reload();
+          }
+        });
+      }
+
+      window.addEventListener("scroll", function () {
+        const navbar = document.querySelector(".navbar");
+        if (window.scrollY > 50) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      });
+
+      document
+        .getElementById("searchBtn")
+        .addEventListener("click", function () {
+          const searchTerm = document.getElementById("searchInput").value;
+          const category = document.getElementById("categorySelect").value;
+          if (searchTerm.trim()) {
+            console.log("Searching for:", searchTerm, "in category:", category);
+            alert(`Searching for "${searchTerm}" in ${category}`);
+          }
+        });
+
+      document
+        .getElementById("searchInput")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            document.getElementById("searchBtn").click();
+          }
+        });
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const animatedElements = document.querySelectorAll(
+          ".product-card, .category-icon, .card"
+        );
+        animatedElements.forEach((el) => {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(20px)";
+          el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+          observer.observe(el);
+        });
+      });
+
+      const backToTopBtn = document.getElementById("backToTop");
+
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 300) {
+          backToTopBtn.classList.add("show");
+        } else {
+          backToTopBtn.classList.remove("show");
+        }
+      });
+
+      backToTopBtn.addEventListener("click", function () {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+
+      let cart = CartUtils.getCart();
+
+      function updateCart() {
+        cart = CartUtils.getCart();
+        
+        const cartCount = document.getElementById("cartCount");
+        const cartBody = document.getElementById("cartBody");
+        const cartTotal = document.getElementById("cartTotal");
+
+        const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+        cartCount.textContent = totalItems;
+        cartCount.style.display = totalItems > 0 ? "inline-block" : "none";
+
+        const total = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+        cartTotal.textContent = `₱${total.toFixed(2)}`;
+
+        if (cart.length === 0) {
+          cartBody.innerHTML = `
+        <div class="empty-cart text-center py-5">
+          <i class="bi bi-cart-x" style="font-size: 4rem; color: #ccc;"></i>
+          <p class="mt-3 text-muted">Your cart is empty</p>
+        </div>
+      `;
+        } else {
+          cartBody.innerHTML = cart
+            .map(
+              (item, index) => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}">
+          <div class="cart-item-details">
+            <h6>${item.name}</h6>
+            <p class="text-muted mb-0">₱${item.price.toFixed(2)} x ${item.quantity || 1}</p>
+            <p class="fw-bold text-primary mb-0">₱${(item.price * (item.quantity || 1)).toFixed(2)}</p>
+          </div>
+          <button class="btn-remove-item" onclick="removeFromCart(${index})">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      `
+            )
+            .join("");
+        }
+
+        CartUtils.saveCart(cart);
+      }
+
+      window.addToCart = function (name, price, image) {
+        let cart = CartUtils.getCart();
+
+        const existingItem = cart.find(item => item.name === name);
+        
+        if (existingItem) {
+          existingItem.quantity = (existingItem.quantity || 1) + 1;
+        } else {
+          cart.push({
+            id: Date.now(),
+            name,
+            price,
+            image,
+            quantity: 1
+          });
+        }
+        
+        CartUtils.saveCart(cart);
+        updateCart();
+        showNotification("Item added to cart!");
+      };
+
+      window.removeFromCart = function (index) {
+        let cart = CartUtils.getCart();
+        cart.splice(index, 1);
+        CartUtils.saveCart(cart);
+        updateCart();
+        showNotification("Item removed from cart");
+      };
+
+      document
+        .getElementById("clearCartBtn")
+        .addEventListener("click", function () {
+          if (
+            cart.length > 0 &&
+            confirm("Are you sure you want to clear your cart?")
+          ) {
+            CartUtils.clearCart();
+            updateCart();
+            showNotification("Cart cleared");
+          }
+        });
+
+      document
+        .getElementById("checkoutBtn")
+        .addEventListener("click", function () {
+          const cart = CartUtils.getCart();
+          
+          if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+          }
+          
+          const isAdminLoggedIn = localStorage.getItem('isAdminLoggedIn');
+          const isUserLoggedIn = localStorage.getItem('isUserLoggedIn');
+          
+          if (!isAdminLoggedIn && !isUserLoggedIn) {
+            if (confirm("You need to login to proceed to checkout.\n\nWould you like to login now?")) {
+              closeCartSidebar();
+              setTimeout(() => {
+                openLogin();
+              }, 300);
+            }
+            return;
+          }
+          
+          closeCartSidebar();
+          setTimeout(() => {
+            showCheckoutModal();
+          }, 300);
+        });
+
+      function showCheckoutModal() {
+        const cart = CartUtils.getCart();
+        const checkoutItemsList = document.getElementById('checkoutItemsList');
+        const checkoutTotal = document.getElementById('checkoutTotal');
+        
+        let total = 0;
+        checkoutItemsList.innerHTML = cart.map(item => {
+          const itemTotal = item.price * (item.quantity || 1);
+          total += itemTotal;
+          return `
+            <tr>
+              <td>${item.name}</td>
+              <td>₱${item.price.toFixed(2)}</td>
+              <td>${item.quantity || 1}</td>
+              <td>₱${itemTotal.toFixed(2)}</td>
+            </tr>
+          `;
+        }).join('');
+        
+        checkoutTotal.textContent = `₱${total.toFixed(2)}`;
+
+        const userName = localStorage.getItem('userName') || '';
+        const userEmail = localStorage.getItem('userEmail') || localStorage.getItem('adminEmail') || '';
+        
+        document.getElementById('customerName').value = userName || 'Admin';
+        document.getElementById('customerEmail').value = userEmail;
+        document.getElementById('customerPhone').value = '';
+        document.getElementById('deliveryAddress').value = '';
+        document.getElementById('paymentMethod').value = '';
+        document.getElementById('orderNotes').value = '';
+        
+        const modal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+        modal.show();
+      }
+
+      function confirmOrder() {
+        const form = document.getElementById('checkoutForm');
+        
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        
+        const cart = CartUtils.getCart();
+        
+        const order = {
+          id: 'ORD-' + Date.now(),
+          customerName: document.getElementById('customerName').value,
+          customerEmail: document.getElementById('customerEmail').value,
+          customerPhone: document.getElementById('customerPhone').value,
+          deliveryAddress: document.getElementById('deliveryAddress').value,
+          paymentMethod: document.getElementById('paymentMethod').value,
+          orderNotes: document.getElementById('orderNotes').value,
+          items: cart.map(item => ({
+            productId: item.id,
+            productName: item.name,
+            price: item.price,
+            quantity: item.quantity || 1,
+            subtotal: item.price * (item.quantity || 1)
+          })),
+          total: cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0),
+          status: 'Pending',
+          orderDate: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+        
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        orders.push(order);
+        localStorage.setItem('orders', JSON.stringify(orders));
+        
+        CartUtils.clearCart();
+        updateCart();
+        
+        const modal = bootstrap.Modal.getInstance(document.getElementById('checkoutModal'));
+        modal.hide();
+
+        showNotification('Order placed successfully! Order ID: ' + order.id);
+        
+        setTimeout(() => {
+          alert(`Thank you for your order!\n\nOrder ID: ${order.id}\nTotal: ₱${order.total.toFixed(2)}\n\nYou will receive a confirmation email shortly.`);
+        }, 500);
+      }
+
+      const cartSidebar = document.getElementById("cartSidebar");
+      const cartOverlay = document.getElementById("cartOverlay");
+      const cartBtn = document.getElementById("cartBtn");
+      const closeCart = document.getElementById("closeCart");
+
+      function openCart() {
+        cartSidebar.classList.add("active");
+        cartOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeCartSidebar() {
+        cartSidebar.classList.remove("active");
+        cartOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      cartBtn.addEventListener("click", openCart);
+      closeCart.addEventListener("click", closeCartSidebar);
+      cartOverlay.addEventListener("click", closeCartSidebar);
+
+      function showNotification(message) {
+        const notification = document.createElement("div");
+        notification.className = "cart-notification";
+        notification.innerHTML = `
+      <i class="bi bi-check-circle me-2"></i>${message}
+    `;
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          notification.classList.add("show");
+        }, 10);
+
+        setTimeout(() => {
+          notification.classList.remove("show");
+          setTimeout(() => notification.remove(), 300);
+        }, 2000);
+      }
+
+      updateCart();
+      const loginSidebar = document.getElementById("loginSidebar");
+      const loginOverlay = document.getElementById("loginOverlay");
+      const loginBtn = document.getElementById("loginBtn");
+      const closeLogin = document.getElementById("closeLogin");
+
+      function openLogin() {
+        loginSidebar.classList.add("active");
+        loginOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLoginSidebar() {
+        loginSidebar.classList.remove("active");
+        loginOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      loginBtn.addEventListener("click", openLogin);
+      closeLogin.addEventListener("click", closeLoginSidebar);
+      loginOverlay.addEventListener("click", closeLoginSidebar);
+
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = document.getElementById("loginEmail").value.trim();
+          const password = document.getElementById("loginPassword").value.trim();
+          const submitBtn = this.querySelector('button[type="submit"]');
+          
+          const ADMIN_EMAIL = 'admin@gmail.com';
+          const ADMIN_PASSWORD = 'admin123';
+
+          if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Logging in...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+              CartUtils.migrateGuestCart(email);
+              localStorage.setItem('isAdminLoggedIn', 'true');
+              localStorage.setItem('adminEmail', email);
+              
+              submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Success!';
+              submitBtn.classList.add('btn-success');
+              
+              setTimeout(() => {
+                window.location.href = 'admin-dashboard.html';
+              }, 500);
+            }, 1000);
+          } else {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.email === email);
+            
+            if (user && btoa(password) === user.password) {
+              submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Logging in...';
+              submitBtn.disabled = true;
+
+              setTimeout(() => {
+                CartUtils.migrateGuestCart(email);
+                localStorage.setItem('isUserLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', user.name);
+                
+                submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Success!';
+                submitBtn.classList.add('btn-success');
+                
+                setTimeout(() => {
+                  closeLoginSidebar();
+                  checkLoginStatus();
+                  showNotification('Welcome back, ' + user.name + '!');
+                }, 500);
+              }, 1000);
+            } else {
+              const errorDiv = document.createElement('div');
+              errorDiv.className = 'alert alert-danger alert-dismissible fade show mt-3';
+              errorDiv.innerHTML = `
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                <strong>Login Failed!</strong> Invalid email or password.
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              `;
+              
+              const existingError = this.querySelector('.alert-danger');
+              if (existingError) {
+                existingError.remove();
+              }
+              
+              this.insertBefore(errorDiv, this.firstChild);
+              
+              submitBtn.classList.add('shake-animation');
+              setTimeout(() => {
+                submitBtn.classList.remove('shake-animation');
+              }, 500);
+            }
+          }
+        });
+
+
+      const signupSidebar = document.getElementById("signupSidebar");
+      const signupOverlay = document.getElementById("signupOverlay");
+      const showSignupBtn = document.getElementById("showSignupBtn");
+      const closeSignup = document.getElementById("closeSignup");
+      const backToLoginBtn = document.getElementById("backToLoginBtn");
+
+      function openSignup() {
+        closeLoginSidebar();
+
+        setTimeout(() => {
+          signupSidebar.classList.add("active");
+          signupOverlay.classList.add("active");
+          document.body.style.overflow = "hidden";
+        }, 100);
+      }
+
+      function closeSignupSidebar() {
+        signupSidebar.classList.remove("active");
+        signupOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      showSignupBtn.addEventListener("click", openSignup);
+      closeSignup.addEventListener("click", closeSignupSidebar);
+      signupOverlay.addEventListener("click", closeSignupSidebar);
+
+      backToLoginBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        closeSignupSidebar();
+        setTimeout(() => {
+          openLogin();
+        }, 100);
+      });
+
+      document
+        .getElementById("signupForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("signupName").value.trim();
+          const email = document.getElementById("signupEmail").value.trim();
+          const phone = document.getElementById("signupPhone").value.trim();
+          const password = document.getElementById("signupPassword").value;
+          const confirmPassword = document.getElementById(
+            "signupConfirmPassword"
+          ).value;
+          const submitBtn = this.querySelector('button[type="submit"]');
+
+          if (password !== confirmPassword) {
+            alert("Passwords do not match!");
+            return;
+          }
+
+          let users = JSON.parse(localStorage.getItem('users')) || [];
+          const emailExists = users.find(u => u.email === email);
+          
+          if (emailExists) {
+            alert("Email already registered! Please use a different email.");
+            return;
+          }
+
+          submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating account...';
+          submitBtn.disabled = true;
+
+          setTimeout(() => {
+            const newUser = {
+              id: Date.now(),
+              name: name,
+              email: email,
+              phone: phone,
+              password: btoa(password),
+              role: 'Customer',
+              status: 'Active',
+              registeredAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            
+            localStorage.setItem('users', JSON.stringify(users));
+
+            submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Account Created!';
+            submitBtn.classList.add('btn-success');
+
+            showNotification("Account created successfully!");
+
+            CartUtils.migrateGuestCart(email);
+
+            localStorage.setItem('isUserLoggedIn', 'true');
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('userName', name);
+
+            setTimeout(() => {
+              this.reset();
+              closeSignupSidebar();
+              submitBtn.innerHTML = '<i class="bi bi-person-check me-2"></i>Create Account';
+              submitBtn.classList.remove('btn-success');
+              submitBtn.disabled = false;
+
+              checkLoginStatus();
+              showNotification("Welcome, " + name + "!");
+            }, 1500);
+          }, 1000);
+        });
+        
+    </script>
+  </body>
+</html>
